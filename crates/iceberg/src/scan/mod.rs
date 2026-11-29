@@ -218,7 +218,7 @@ impl<'a> TableScanBuilder<'a> {
         };
 
         // A scan of the current state uses the table's current schema; time travel uses the
-        // schema its snapshot was written with. Backport of apache/iceberg-rust#3260.
+        // schema its snapshot was written with. Backport of apache/iceberg-rust#2904.
         let schema = if is_time_travel {
             snapshot.schema(self.table.metadata())?
         } else {
